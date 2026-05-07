@@ -1,0 +1,96 @@
+1. Điều khoản Dịch vụ (Terms of Service)
+1.1 Các dịch vụ cung cấp
+OneHammer cung cấp ba nhóm dịch vụ độc lập:
+
+a) Dịch vụ API AI — Gói Quota (x1 / x5 / x10 / x20)
+OneHammer vận hành hạ tầng API AI riêng, tích hợp và tối ưu liên tục từ nhiều công nghệ AI tiên tiến nhằm đảm bảo hiệu suất và chất lượng dịch vụ. Thông tin chi tiết về công nghệ và cấu hình kỹ thuật là bí mật thương mại của OneHammer, không được công bố ra ngoài.
+
+Khách hàng mua gói quota để sử dụng API endpoint của OneHammer thông qua các công cụ tương thích như Claude Code CLI, opencode, Gemini CLI, hoặc bất kỳ client nào hỗ trợ giao thức tương tự.
+
+Cơ chế quota:
+- Mỗi gói có hiệu lực 30 ngày kể từ ngày kích hoạt.
+- Trong 30 ngày, quota được phân bổ theo tuần và tự động làm mới vào đầu mỗi tuần. Quota tuần không dùng hết sẽ không được cộng dồn sang tuần tiếp theo.
+- Mỗi phiên sử dụng (session) giới hạn tối đa 5 giờ liên tục — đây là tiêu chuẩn phổ biến của các nhà cung cấp AI lớn hiện nay.
+- Hết 30 ngày, dịch vụ tạm dừng và khách hàng cần gia hạn để tiếp tục sử dụng.
+- Gói dịch vụ không bao gồm SLA dạng doanh nghiệp. Nếu có nhu cầu cam kết mức dịch vụ cao hơn, vui lòng liên hệ để thỏa thuận hợp đồng riêng.
+
+Cam kết vận hành:
+- OneHammer nỗ lực duy trì dịch vụ hoạt động liên tục và ổn định.
+- Khi xảy ra sự cố kỹ thuật ngoài kế hoạch, OneHammer sẽ thông báo qua kênh chính thức (group khách hàng, email) ngay khi phát hiện và cập nhật tiến độ xử lý cho đến khi khắc phục xong.
+- Với bảo trì có lên kế hoạch trước: thông báo ít nhất 24 giờ qua kênh chính thức.
+- OneHammer không cam kết mức uptime cố định vì dịch vụ phụ thuộc vào hạ tầng của các nhà cung cấp công nghệ bên thứ ba.
+b) Dịch vụ Mã Khuyến Mãi Claude Pro
+OneHammer phân phối mã giảm giá đăng ký Claude Pro (dịch vụ của Anthropic) từ các chương trình khuyến mãi công khai. Đây là dịch vụ độc lập, không liên quan đến dịch vụ API AI tại mục (a).
+
+Quy trình áp dụng:
+- Khách hàng liên hệ qua email để yêu cầu mã.
+- Khách hàng cung cấp tài khoản Anthropic mới (chưa từng sử dụng gói trả phí). OneHammer nhập mã vào tài khoản để kiểm tra khả năng áp dụng.
+- OneHammer gửi kết quả xác nhận cho khách hàng. "Xác nhận mã hoạt động" có nghĩa là mã đã được áp vào tài khoản và hiển thị mức giảm giá trước khi thanh toán.
+- Khách hàng đồng ý và chuyển khoản phí dịch vụ cho OneHammer, khách hàng tự thực hiện thanh toán với Anthropic.
+
+Giới hạn trách nhiệm:
+- Mã khuyến mãi có số lượng giới hạn và không đảm bảo luôn có sẵn. Khi không có mã, OneHammer sẽ thông báo rõ.
+- Sau khi OneHammer đã xác nhận mã hoạt động và khách hàng hoàn tất thanh toán, OneHammer không chịu trách nhiệm nếu Anthropic thu hồi hoặc thay đổi chính sách khuyến mãi về sau.
+- Lỗi thanh toán do thẻ không hỗ trợ thanh toán quốc tế hoặc không đủ số dư là trách nhiệm của khách hàng; OneHammer không hoàn tiền trong trường hợp này.
+- OneHammer không phải đại lý ủy quyền của Anthropic và không có quyền can thiệp vào hệ thống tài khoản của Anthropic.
+c) Dịch vụ Tư Vấn & Phát Triển AI
+- Tư vấn 1:1: Hỗ trợ trực tiếp về triển khai AI, tính phí theo giờ. Lịch và giá thỏa thuận trước khi bắt đầu.
+- Phát triển AI Agent theo yêu cầu: Dự án outsource, báo giá và điều khoản theo từng dự án cụ thể. Hai bên ký hợp đồng riêng trước khi triển khai.
+- Bán Claude Code Skill: Bán bộ skill có sẵn hoặc phát triển theo yêu cầu. Giá niêm yết hoặc thỏa thuận tùy loại.
+
+Chính sách này áp dụng cho các điều khoản chung. Điều khoản chi tiết từng dự án/hợp đồng sẽ được quy định riêng.
+
+1.2 Hành vi bị nghiêm cấm
+Khách hàng không được phép:
+
+Chia sẻ, chuyển nhượng, hoặc bán lại API key / quota được cấp cho bên thứ ba.
+Sử dụng dịch vụ để tạo nội dung vi phạm pháp luật Việt Nam, bao gồm nội dung bạo lực, xâm hại trẻ em, gian lận thương mại, hoặc vi phạm quyền sở hữu trí tuệ.
+Cố tình bypass giới hạn quota hoặc tấn công, can thiệp vào hạ tầng kỹ thuật của OneHammer.
+Truy cập trái phép, tấn công, hoặc cố tình gây gián đoạn hệ thống của OneHammer hoặc bất kỳ bên thứ ba nào. Mọi hành vi thu thập dữ liệu từ nguồn bên ngoài là trách nhiệm pháp lý của khách hàng; OneHammer không chịu trách nhiệm về cách khách hàng sử dụng đầu ra của dịch vụ.
+Sử dụng dịch vụ để tạo nội dung gian lận, thông tin sai lệch có chủ đích gây hại cho cộng đồng.
+Tiết lộ thông tin về cấu trúc kỹ thuật, pricing nội bộ, hoặc quy trình vận hành của dịch vụ OneHammer cho bên thứ ba mà không có sự đồng ý bằng văn bản của OneHammer.
+Hậu quả vi phạm: Tài khoản bị tạm khóa ngay lập tức, quota đã mua không được hoàn trả, và OneHammer bảo lưu quyền báo cáo với cơ quan chức năng nếu hành vi vi phạm pháp luật.
+
+Bồi thường thiệt hại: Khách hàng đồng ý bồi thường và bảo vệ OneHammer, cán bộ và nhân viên của OneHammer khỏi mọi khiếu nại, thiệt hại, và phí pháp lý phát sinh từ: (a) vi phạm các điều khoản này; (b) nội dung do khách hàng tạo ra thông qua dịch vụ; (c) hành vi vi phạm quyền của bên thứ ba.
+
+Kháng cáo: Khách hàng có thể gửi yêu cầu xem xét lại quyết định khóa tài khoản qua email hoặc nhắn tin trực tiếp trong group khách hàng trong vòng 7 ngày kể từ ngày bị khóa. OneHammer sẽ phản hồi trong vòng 3 ngày làm việc. Kết quả xem xét của OneHammer là quyết định cuối cùng trong phạm vi điều khoản dịch vụ này.
+1.3 Thanh toán & Hoàn tiền
+1.3.1 Hủy dịch vụ chủ động
+Khách hàng có thể yêu cầu hủy dịch vụ bất kỳ lúc nào bằng cách gửi email đến minhha10c8@gmail.com.
+Dịch vụ sẽ tiếp tục hoạt động đến hết chu kỳ đã thanh toán và không tự động gia hạn.
+Không có phí hủy trước. Quyền truy cập được duy trì trong thời gian còn lại của chu kỳ hiện tại.
+1.3.3 Hoàn tiền
+Dịch vụ API AI (quota): Không hoàn tiền sau khi đã cấp quyền truy cập. Trong trường hợp sự cố kỹ thuật kéo dài được OneHammer xác nhận, hình thức bù đắp là gia hạn thời gian sử dụng tương đương, không hoàn tiền bằng tiền mặt.
+Dịch vụ Mã Khuyến Mãi: Không hoàn tiền sau khi khách hàng đã xác nhận mã hoạt động tại bước kiểm tra.
+Dịch vụ Tư vấn: Điều khoản hoàn tiền theo hợp đồng riêng.
+2. Tuyên bố Miễn Trừ Trách Nhiệm (Disclaimer)
+2.1 Quan hệ pháp lý
+OneHammer là đơn vị cung cấp dịch vụ công nghệ độc lập, không phải đối tác, đại lý ủy quyền, hay chi nhánh của Anthropic, OpenAI, Google, Meta, hoặc bất kỳ nhà cung cấp công nghệ AI nào. Mọi thương hiệu, sản phẩm được đề cập thuộc quyền sở hữu của các công ty tương ứng.
+
+2.2 Giới hạn trách nhiệm về nội dung AI
+Nội dung do AI tạo ra mang tính chất tham khảo. OneHammer không chịu trách nhiệm cho bất kỳ tổn thất nào phát sinh từ việc sử dụng hoặc tin tưởng vào nội dung AI, bao gồm nhưng không giới hạn:
+
+Quyết định tàiicing, đầu tư
+Quyết định y tế, sức khỏe
+Quyết định pháp lý, hợp đồng
+Quyết định kỹ thuật trong môi trường sản xuất
+2.3 Tính sẵn có của dịch vụ
+Dịch vụ có thể bị gián đoạn do:
+
+Sự cố kỹ thuật từ phía các nhà cung cấp công nghệ AI.
+Thay đổi chính sách từ nhà cung cấp gốc ngoài tầm kiểm soát của OneHammer.
+Bảo trì hệ thống định kỳ (có thông báo trước).
+Khi xảy ra sự cố, OneHammer sẽ ưu tiên khắc phục và thông báo tiến độ qua kênh chính thức cho đến khi dịch vụ hoạt động trở lại. Dịch vụ không áp dụng hoàn tiền bằng tiền mặt do sự cố kỹ thuật từ bất kỳ phía nào. Trong trường hợp gián đoạn kéo dài được xác nhận, OneHammer có thể xem xét gia hạn thời gian sử dụng tương đương theo quyết định của OneHammer.
+2.4 Tuyên bố "Nguyên trạng" (As-Is)
+Dịch vụ OneHammer được cung cấp "nguyên trạng" và "theo tính sẵn có". OneHammer không đưa ra bảo hành ngụ ý về tính phù hợp cho mục đích cụ thể, tính liên tục không gián đoạn, hoặc kết quả cụ thể từ việc sử dụng dịch vụ.
+
+2.5 Giới hạn Trách nhiệm Tối đa
+Trong mọi trường hợp, tổng trách nhiệm pháp lý của OneHammer đối với khách hàng — dù dựa trên hợp đồng, vi phạm pháp luật, hay bất kỳ căn cứ pháp lý nào khác — không vượt quá số tiền thực tế khách hàng đã thanh toán cho OneHammer trong 30 ngày gần nhất tính từ thời điểm phát sinh sự kiện tranh chấp.
+
+OneHammer không chịu trách nhiệm về các thiệt hại gián tiếp, thiệt hại do mất lợi nhuận, mất dữ liệu kinh doanh, hoặc thiệt hại hệ quả (consequential damages) ngay cả khi đã được thông báo về khả năng xảy ra các thiệt hại này.
+
+3. Điều khoản chung
+Chính sách này được điều chỉnh bởi pháp luật Việt Nam.
+Mọi tranh chấp được giải quyết ưu tiên qua thương lượng. Nếu không đạt được thỏa thuận, tranh chấp được đưa ra Tòa án có thẩm quyền tại Việt Nam.
+OneHammer bảo lưu quyền cập nhật chính sách này bất kỳ lúc nào. Thay đổi không ảnh hưởng đến quyền lợi tài chính có hiệu lực kể từ ngày đăng tải. Thay đổi liên quan đến giá, quota, hoặc chính sách hoàn tiền sẽ được thông báo trước ít nhất 3 ngày qua kênh chính thức và chỉ áp dụng từ chu kỳ gia hạn tiếp theo.
+OneHammer không chịu trách nhiệm về việc chậm trễ hoặc không thực hiện được nghĩa vụ do các nguyên nhân ngoài tầm kiểm soát hợp lý, bao gồm nhưng không giới hạn: thiên tai, tấn công mạng diện rộng, thay đổi chính sách đột ngột của nhà cung cấp công nghệ, hoặc quyết định của cơ quan nhà nước (bất khả kháng).

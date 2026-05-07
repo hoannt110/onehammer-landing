@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OneHammer | AI Infrastructure for Coding Workflows</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Serif+Ethiopic:wght@400;500&amp;family=Space+Grotesk:wght@600;700&amp;family=Geist+Mono:wght@450&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container": "#efeded",
+                        "tertiary-container": "#cac5b2",
+                        "on-surface-variant": "#514532",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#e8e2cf",
+                        "outline-variant": "#d5c4ab",
+                        "surface-container-high": "#e9e8e7",
+                        "secondary": "#5f5e5e",
+                        "primary-fixed-dim": "#ffba20",
+                        "surface-container-highest": "#e3e2e2",
+                        "surface-dim": "#dbdad9",
+                        "on-background": "#1b1c1c",
+                        "surface-bright": "#fbf9f9",
+                        "surface": "#fbf9f9",
+                        "surface-variant": "#e3e2e2",
+                        "surface-tint": "#7c5800",
+                        "on-primary-fixed": "#271900",
+                        "on-surface": "#1b1c1c",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#303031",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#e2dfde",
+                        "tertiary": "#625f4f",
+                        "on-primary-fixed-variant": "#5e4200",
+                        "primary-fixed": "#ffdea8",
+                        "surface-container-low": "#f5f3f3",
+                        "on-secondary-container": "#636262",
+                        "primary-container": "#ffb800",
+                        "outline": "#837560",
+                        "on-tertiary-container": "#545243",
+                        "on-tertiary-fixed-variant": "#4a4739",
+                        "on-primary": "#ffffff",
+                        "background": "#fbf9f9",
+                        "on-primary-container": "#6b4c00",
+                        "primary": "#7c5800",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "inverse-primary": "#ffba20",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "tertiary-fixed-dim": "#ccc6b4",
+                        "on-tertiary-fixed": "#1e1c10",
+                        "on-secondary-fixed-variant": "#474746"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "gutter": "32px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "lg": "48px",
+                        "xl": "80px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "code": ["Geist Mono"],
+                        "display": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Space Grotesk"],
+                        "h1": ["Space Grotesk"],
+                        "label-caps": ["Inter"],
+                        "h2": ["Space Grotesk"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "code": ["14px", {"lineHeight": "1.6", "fontWeight": "450"}],
+                        "display": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #fbf9f9;
+            background-image:
+                radial-gradient(circle at 8% 10%, rgba(255, 186, 32, 0.18), transparent 34%),
+                radial-gradient(circle at 88% 6%, rgba(124, 88, 0, 0.10), transparent 38%),
+                linear-gradient(180deg, #fbf9f9 0%, #f4f0e8 100%);
+            overflow-x: hidden;
+        }
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 rgba(124, 88, 0, 0.0); }
+            50% { box-shadow: 0 0 24px rgba(124, 88, 0, 0.20); }
+        }
+        @keyframes drift {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-14px, 10px, 0) scale(1.03); }
+        }
+        .site-header {
+            transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1), padding 680ms cubic-bezier(0.22, 1, 0.36, 1);
+            padding-top: 18px;
+            will-change: transform, padding;
+            z-index: 9999 !important;
+        }
+        .hero-fade-target {
+            will-change: opacity, transform;
+        }
+        .site-nav {
+            transition: padding 680ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .menu-shell {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            max-width: 100%;
+            margin: 0 auto;
+            transition: max-width 760ms cubic-bezier(0.22, 1, 0.36, 1), gap 680ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: max-width, transform;
+        }
+        .brand-pill,
+        .links-pill,
+        .cta-pill {
+            --nav-pill-height: 58px;
+            --nav-pill-px: 30px;
+            --nav-text-size: 18px;
+            border-radius: 9999px;
+            min-height: var(--nav-pill-height);
+            font-size: var(--nav-text-size);
+            line-height: 1;
+            transition: background-color 680ms cubic-bezier(0.22, 1, 0.36, 1), border-color 680ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 680ms cubic-bezier(0.22, 1, 0.36, 1), padding 680ms cubic-bezier(0.22, 1, 0.36, 1), transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease, margin 680ms cubic-bezier(0.22, 1, 0.36, 1), min-height 680ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .brand-pill,
+        .links-pill {
+            background: transparent;
+            box-shadow: none;
+            border: 1px solid transparent;
+        }
+        .links-pill {
+            display: flex;
+            align-items: center;
+            gap: 42px;
+            padding: 0;
+            margin-left: auto;
+            transform: translateX(0);
+        }
+        .cta-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            white-space: nowrap;
+            max-width: 0;
+            margin-left: 0;
+            padding: 0;
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+            background: #f99a4b;
+            color: #ffffff;
+            font-family: var(--font-body), sans-serif !important;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0;
+            box-shadow: 0 8px 20px rgba(249, 154, 75, 0.35);
+        }
+        .menu-link {
+            color: #1b1c1c;
+            font-size: 18px;
+            font-weight: 500;
+            transition: color 220ms ease, opacity 220ms ease;
+        }
+        .menu-link:hover {
+            color: #7c5800;
+        }
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            color: #101113;
+            font-family: 'Stack Sans Notch', 'Inter', sans-serif !important;
+            text-transform: uppercase;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+        }
+        #site-header.is-scrolled {
+            padding-top: 12px;
+        }
+        #site-header.is-scrolled .menu-shell {
+            max-width: 980px;
+            gap: 12px;
+            transform: translateZ(0);
+        }
+        #site-header.is-scrolled .brand-pill,
+        #site-header.is-scrolled .links-pill {
+            background: rgba(255, 255, 255, 0.86);
+            border-color: rgba(131, 117, 96, 0.12);
+            box-shadow: 0 10px 26px rgba(38, 28, 10, 0.10);
+            backdrop-filter: blur(10px);
+        }
+        #site-header.is-scrolled .brand-pill {
+            min-height: var(--nav-pill-height);
+            padding: 0 var(--nav-pill-px);
+        }
+        #site-header.is-scrolled .links-pill {
+            min-height: var(--nav-pill-height);
+            padding: 0 var(--nav-pill-px);
+            gap: 32px;
+            margin-left: 0;
+        }
+        #site-header.is-scrolled .cta-pill {
+            min-height: var(--nav-pill-height);
+            max-width: 180px;
+            margin-left: 2px;
+            padding: 0 var(--nav-pill-px);
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        #site-header.is-scrolled .menu-link {
+            opacity: 0.94;
+        }
+        @media (max-width: 900px) {
+            .links-pill {
+                gap: 16px;
+            }
+            #site-header.is-scrolled .links-pill {
+                padding: 10px 14px;
+                gap: 14px;
+            }
+            .menu-link {
+                font-size: 14px;
+            }
+            .cta-pill,
+            #site-header.is-scrolled .cta-pill {
+                display: none;
+            }
+        }
+        .builder-section {
+            position: relative;
+        }
+        .builder-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+        .builder-card {
+            --fill: 0;
+            --card-scale: 1;
+            --card-shift: 0px;
+            position: sticky;
+            top: 122px;
+            overflow: hidden;
+            border-radius: 30px;
+            border: none;
+            background:
+                radial-gradient(120% 140% at 12% 0%, rgba(255, 212, 120, 0.26), rgba(255, 212, 120, 0) 58%),
+                radial-gradient(140% 130% at 85% 100%, rgba(214, 183, 128, 0.20), rgba(214, 183, 128, 0) 64%),
+                linear-gradient(158deg, #ffffff 0%, #fcfaf4 52%, #f8f3e9 100%);
+            box-shadow: 0 14px 42px rgba(38, 28, 10, 0.10);
+            transform: translateY(var(--card-shift)) scaleX(var(--card-scale));
+            transform-origin: center top;
+            transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 560ms ease, opacity 520ms ease;
+            will-change: transform;
+        }
+        .builder-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(255, 186, 32, 0.16), rgba(255, 222, 168, 0.03) 58%, rgba(255, 246, 226, 0.02));
+            transform: scaleX(var(--fill));
+            transform-origin: left center;
+            transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .builder-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .builder-card.is-active {
+            opacity: 1;
+            box-shadow: 0 20px 52px rgba(38, 28, 10, 0.15);
+        }
+        .builder-card:not(.is-active) {
+            opacity: 0.96;
+        }
+        .builder-card {
+            padding: 26px !important;
+        }
+        .builder-card > .grid {
+            gap: 26px;
+        }
+        .builder-media {
+            border-radius: 24px;
+            overflow: hidden;
+            background: #f2ede3;
+            min-height: 380px;
+        }
+        .builder-media img {
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+        .builder-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #8e6402, #b67d00);
+            padding: 12px 18px;
+            border-radius: 9999px;
+            box-shadow: 0 8px 18px rgba(124, 88, 0, 0.24);
+            transition: transform 240ms ease, box-shadow 240ms ease, filter 240ms ease;
+        }
+        .builder-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(124, 88, 0, 0.28);
+            filter: saturate(1.05);
+        }
+        @media (max-width: 1024px) {
+            .builder-card {
+                top: 100px;
+            }
+            .builder-media,
+            .builder-media img {
+                min-height: 280px;
+            }
+        }
+        .builder-card-static {
+            position: relative;
+            top: auto;
+            z-index: 1;
+            text-align: center;
+            padding: 72px 48px;
+            margin-top: 28px;
+            border-radius: 30px;
+            border: none;
+            background:
+                radial-gradient(120% 140% at 12% 0%, rgba(255, 212, 120, 0.24), rgba(255, 212, 120, 0) 58%),
+                radial-gradient(140% 130% at 85% 100%, rgba(214, 183, 128, 0.18), rgba(214, 183, 128, 0) 64%),
+                linear-gradient(158deg, #ffffff 0%, #fcfaf4 52%, #f8f3e9 100%);
+            box-shadow: 0 14px 42px rgba(38, 28, 10, 0.10);
+        }
+        .builder-card-static .builder-static-inner {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .builder-card-static .builder-cta {
+            margin: 0 auto;
+        }
+        @media (max-width: 768px) {
+            .builder-card {
+                position: relative;
+                top: auto;
+                transform: none !important;
+            }
+            .builder-card:not(.is-active) {
+                opacity: 1;
+            }
+            .builder-media,
+            .builder-media img {
+                min-height: 220px;
+            }
+            .builder-card-static {
+                padding-top: 52px;
+                padding-bottom: 52px;
+            }
+        }
+        .reliability-expand {
+            position: relative;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            overflow: clip;
+            isolation: isolate;
+        }
+        .reliability-expand::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            left: 50%;
+            width: min(1320px, calc(100vw - 36px));
+            transform: translateX(-50%);
+            border-radius: 46px;
+            background: linear-gradient(180deg, rgba(8, 15, 28, 0.98), rgba(10, 20, 36, 0.98));
+            box-shadow: 0 16px 44px rgba(2, 6, 23, 0.26);
+            transition: width 920ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 920ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 920ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: width, border-radius;
+            z-index: -1;
+        }
+        .reliability-expand .reliability-inner {
+            position: relative;
+        }
+        .reliability-expand.is-expanded::before {
+            width: 100vw;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        @media (max-width: 768px) {
+            .reliability-expand::before {
+                width: calc(100vw - 18px);
+                border-radius: 28px;
+            }
+            .reliability-expand.is-expanded::before {
+                width: 100vw;
+                border-radius: 0;
+            }
+        }
+        .premium-card {
+            background: linear-gradient(160deg, #ffffff 0%, #f9f6f0 100%);
+            box-shadow: 0px 6px 24px rgba(26, 26, 26, 0.07);
+            border: 1px solid rgba(131, 117, 96, 0.14);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-card:hover {
+            box-shadow: 0px 12px 34px rgba(26, 26, 26, 0.12);
+            border-color: rgba(124, 88, 0, 0.28);
+            transform: translateY(-4px);
+        }
+        .our-commit-band {
+            background: #1c1d22;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+        }
+        .our-commit-section {
+            background: transparent;
+            color: #f3f4f6;
+            border-radius: 0;
+            overflow: visible;
+        }
+        .our-commit-top {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+        .our-commit-copy h2 {
+            color: #f9fafb;
+            font-size: clamp(30px, 3.1vw, 40px);
+            line-height: 1.16;
+            letter-spacing: -0.018em;
+            font-weight: 500;
+        }
+        .our-commit-copy p {
+            color: rgba(229, 231, 235, 0.72);
+            font-size: 15px;
+            line-height: 1.66;
+            font-weight: 400;
+            max-width: 44ch;
+        }
+        .commit-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .commit-tab {
+            border-left: 2px solid rgba(255, 255, 255, 0.24);
+            padding-left: 14px;
+        }
+        .commit-tab-button {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 0;
+            color: #f9fafb;
+            font-size: clamp(15px, 1.55vw, 20px);
+            line-height: 1.3;
+            letter-spacing: -0.008em;
+            font-weight: 430;
+            cursor: pointer;
+        }
+        .commit-tab-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+        }
+        .commit-tab-content p {
+            margin: 8px 0 0;
+            color: rgba(229, 231, 235, 0.72);
+            font-size: clamp(13px, 1.02vw, 15px);
+            line-height: 1.68;
+            font-weight: 400;
+            max-width: 38ch;
+        }
+        .commit-tab.is-open {
+            border-left-color: rgba(255, 255, 255, 0.72);
+        }
+        .commit-tab.is-open .commit-tab-content {
+            max-height: 260px;
+            opacity: 1;
+        }
+        .commit-visual {
+            border-radius: 34px;
+            background: linear-gradient(180deg, rgba(37, 37, 42, 0.95), rgba(17, 17, 21, 0.95));
+            min-height: 520px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .commit-visual::before {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 42%;
+            background: radial-gradient(circle at 50% 100%, rgba(241, 179, 147, 0.35), rgba(130, 99, 149, 0.18), transparent 74%);
+            pointer-events: none;
+        }
+        .commit-visual-card {
+            width: min(92%, 760px);
+            background: #f3f4f6;
+            border-radius: 30px;
+            padding: 24px;
+            color: #14151a;
+            position: relative;
+            z-index: 1;
+        }
+        .commit-visual-card .row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .commit-visual-card .item {
+            border: 1px solid rgba(17, 24, 39, 0.10);
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #4b5563;
+            background: #ffffff;
+        }
+        .commit-features {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+        .commit-feature {
+            padding: 0 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            height: 100%;
+        }
+        .commit-feature-title {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 0 0 8px;
+            min-height: 56px;
+        }
+        .commit-feature-icon {
+            font-size: 16px;
+            color: #f9fafb;
+            opacity: 0.86;
+            margin-top: 2px;
+            flex: 0 0 auto;
+        }
+        .commit-feature h5 {
+            margin: 0;
+            color: #f9fafb;
+            font-size: clamp(15px, 1.2vw, 18px);
+            line-height: 1.28;
+            letter-spacing: -0.008em;
+            font-weight: 500;
+        }
+        .commit-feature p {
+            margin: 0;
+            color: rgba(229, 231, 235, 0.72);
+            font-size: clamp(13px, 0.96vw, 15px);
+            line-height: 1.68;
+            font-weight: 400;
+            max-width: none;
+        }
+        @media (min-width: 1024px) {
+            .our-commit-top {
+                grid-template-columns: 0.9fr 1.1fr;
+                gap: 44px;
+                align-items: stretch;
+            }
+            .commit-features {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 16px;
+            }
+            .commit-feature {
+                padding: 0 12px;
+            }
+            .commit-tab-button {
+                font-size: 18px;
+            }
+            .commit-tab-content p {
+                font-size: 14px;
+            }
+            .commit-feature h5 {
+                font-size: 17px;
+            }
+            .commit-feature p {
+                font-size: 14px;
+            }
+        }
+        .abstract-image {
+            position: absolute;
+            width: 460px;
+            height: 460px;
+            right: -120px;
+            top: -40px;
+            border-radius: 9999px;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 30% 35%, rgba(255, 186, 32, 0.55), rgba(255, 186, 32, 0) 55%),
+                radial-gradient(circle at 68% 32%, rgba(124, 88, 0, 0.30), rgba(124, 88, 0, 0) 58%),
+                radial-gradient(circle at 45% 70%, rgba(255, 222, 168, 0.60), rgba(255, 222, 168, 0) 58%);
+            filter: blur(2px);
+            opacity: 0.85;
+            animation: drift 10s ease-in-out infinite;
+        }
+        main > section:first-of-type h1 {
+            letter-spacing: -0.03em;
+            line-height: 1.14;
+            text-wrap: balance;
+            color: #2d210c;
+            text-shadow: 0 8px 24px rgba(124, 88, 0, 0.12);
+        }
+        main > section:first-of-type h1 br {
+            display: block;
+            content: "";
+            margin-top: 0.12em;
+        }
+        main > section:first-of-type h1 span {
+            display: inline-block;
+            margin-top: 0.12em;
+            background: linear-gradient(135deg, #1b1c1c, #2b2e30);
+            color: #ffba20 !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 222, 168, 0.22), 0 10px 24px rgba(27, 28, 28, 0.16);
+        }
+        main > section:first-of-type .inline-flex {
+            animation: floatSoft 5s ease-in-out infinite;
+            border: 1px solid rgba(124, 88, 0, 0.18);
+        }
+        button {
+            transition: transform 0.22s ease, box-shadow 0.28s ease, opacity 0.22s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .bg-primary-container {
+            animation: pulseGlow 3.2s ease-in-out infinite;
+        }
+        :root {
+            --font-heading: 'Noto Serif Ethiopic', 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        .font-display {
+            font-family: var(--font-heading) !important;
+            font-weight: 460;
+            letter-spacing: -0.022em;
+            line-height: 1.1;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading) !important;
+            letter-spacing: -0.018em;
+            line-height: 1.2;
+            text-wrap: balance;
+            font-weight: 420;
+        }
+        p {
+            font-family: var(--font-body) !important;
+            color: #4b5563;
+            line-height: 1.68;
+            letter-spacing: -0.001em;
+            max-width: 68ch;
+            margin-inline: auto;
+        }
+        .text-display {
+            font-size: clamp(42px, 6vw, 64px) !important;
+            line-height: 1.07 !important;
+            letter-spacing: -0.035em !important;
+            font-weight: 560 !important;
+        }
+        .text-h1 {
+            font-size: clamp(34px, 4vw, 52px) !important;
+            line-height: 1.12 !important;
+            letter-spacing: -0.03em !important;
+            font-weight: 540 !important;
+        }
+        .text-h2 {
+            font-size: clamp(28px, 2.7vw, 38px) !important;
+            line-height: 1.18 !important;
+            letter-spacing: -0.02em !important;
+            font-weight: 540 !important;
+        }
+        body,
+        .font-body-sm,
+        .font-body-md,
+        .font-body-lg,
+        .font-label-caps,
+        a,
+        button,
+        input,
+        textarea,
+        select {
+            font-family: var(--font-body) !important;
+        }
+        .font-label-caps {
+            letter-spacing: 0.06em;
+            font-weight: 600;
+        }
+        .font-body-sm {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .font-body-md {
+            font-size: 16px;
+            line-height: 1.62;
+        }
+        .font-body-lg {
+            font-size: 18px;
+            line-height: 1.58;
+        }
+        .menu-link {
+            font-size: 14px;
+        }
+        .metrics-shell .text-center {
+            max-width: 940px;
+            margin-inline: auto;
+            margin-bottom: 30px;
+        }
+        .metrics-shell .text-center .font-label-caps,
+        .metrics-shell .text-center h2 {
+            margin-inline: auto;
+            text-align: center;
+        }
+        .builder-card-static .builder-static-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .builder-card-static .builder-static-inner p {
+            max-width: 56ch;
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+        .commit-features {
+            align-items: stretch;
+        }
+        .commit-feature {
+            box-sizing: border-box;
+        }
+        .builder-card h3,
+        .our-commit-copy h2,
+        .commit-tab-button,
+        .metric-value {
+            letter-spacing: -0.03em;
+        }
+        .inline-flex .material-symbols-outlined,
+        .builder-cta .material-symbols-outlined,
+        .commit-feature-icon {
+            line-height: 1;
+            vertical-align: -0.07em;
+        }
+        .w-12.h-12 .material-symbols-outlined {
+            font-size: 20px;
+        }
+        .compat-row {
+            padding-top: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .compat-track-wrap {
+            overflow: hidden;
+            position: relative;
+            width: min(980px, 100%);
+            margin-inline: auto;
+            mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+        }
+        .compat-track {
+            display: flex;
+            width: max-content;
+            align-items: center;
+            animation: compatMarquee 22s linear infinite;
+            will-change: transform;
+        }
+        .compat-track:hover {
+            animation-play-state: paused;
+        }
+        .compat-group {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 0 0 auto;
+        }
+        .compat-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 96px;
+            flex: 0 0 96px;
+        }
+        .compat-item img {
+            width: auto;
+            height: 44px;
+            max-width: 72px;
+            object-fit: contain;
+            filter: grayscale(1) saturate(0) contrast(0.9);
+            opacity: 0.62;
+        }
+        @keyframes compatMarquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .metrics-shell {
+            border-radius: 36px;
+            border: 1px solid rgba(131, 117, 96, 0.16);
+            background: linear-gradient(160deg, #ffffff 0%, #f7f2e8 100%);
+            box-shadow: 0 18px 44px rgba(38, 28, 10, 0.10);
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+        .metric-item {
+            padding: 26px 22px;
+            text-align: center;
+            border-top: 1px solid rgba(131, 117, 96, 0.16);
+        }
+        .metric-item:first-child {
+            border-top: none;
+        }
+        .metric-value {
+            font-size: clamp(38px, 6.2vw, 74px);
+            line-height: 1;
+            color: #2d210c;
+            letter-spacing: -0.03em;
+            font-weight: 540;
+            margin: 0;
+        }
+        .metric-label {
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #6b5b43;
+            font-weight: 600;
+        }
+        @media (min-width: 860px) {
+            .metrics-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .metric-item {
+                border-top: none;
+                border-left: 1px solid rgba(131, 117, 96, 0.16);
+                padding: 36px 18px;
+            }
+            .metric-item:first-child {
+                border-left: none;
+            }
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- TopNavBar -->
+<header id="site-header" class="site-header fixed top-0 w-full z-50">
+<nav id="site-nav" class="site-nav px-gutter py-md max-w-container-max mx-auto">
+<div class="menu-shell">
+<a class="brand-pill" href="#">ONEHAMMER</a>
+<div class="links-pill hidden md:flex">
+<a class="menu-link font-body-md" href="#">Features</a>
+<a class="menu-link font-body-md" href="#">Solutions</a>
+<a class="menu-link font-body-md" href="#">API Docs</a>
+<a class="menu-link font-body-md" href="#">Pricing</a>
+</div>
+<a class="cta-pill hidden md:inline-flex items-center" href="#">Book a demo</a>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-xl pb-xl md:pt-[180px] md:pb-[120px] overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#7c5800 1px, transparent 1px); background-size: 40px 40px;"></div>
+<div class="abstract-image"></div>
+<div id="hero-content" class="hero-fade-target max-w-container-max mx-auto px-gutter relative z-10 text-center">
+<div class="inline-flex items-center gap-xs px-md py-xs bg-primary-fixed text-on-primary-fixed-variant rounded-full font-label-caps mb-md">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                NEW: Claude 3.5 Sonnet Infrastructure
+            </div>
+<h1 class="font-display text-display max-w-4xl mx-auto mb-md leading-tight">
+                Build with Claude <br/> <span class="text-primary-container bg-on-background px-4 rounded-xl">without Limits</span>
+</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-lg">
+                High-performance AI infrastructure layer purpose-built for coding workflows.
+            </p>
+<div class="flex flex-col md:flex-row justify-center items-center gap-md">
+<button class="w-full md:w-auto bg-primary-container text-on-primary-container font-body-md font-bold px-[48px] py-[20px] rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-lg">
+                    Get Started
+                </button>
+<button class="w-full md:w-auto border-2 border-on-surface text-on-surface font-body-md font-bold px-[48px] py-[20px] rounded-xl hover:bg-on-surface hover:text-surface active:scale-95 transition-all">
+                    Contact Sales
+                </button>
+</div>
+</div>
+</section>
+<!-- Compatible Logos -->
+<section class="max-w-container-max mx-auto px-gutter mb-lg">
+<div class="compat-row">
+<p class="font-label-caps text-on-surface-variant mb-md">Compatible with:</p>
+<div class="compat-track-wrap">
+<div class="compat-track">
+<div class="compat-group" aria-hidden="true">
+<div class="compat-item"><img alt="Claude logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/claude-color.png"/></div>
+<div class="compat-item"><img alt="Claude Code logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/claudecode-color.png"/></div>
+<div class="compat-item"><img alt="OpenClaw logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/openclaw-color.png"/></div>
+<div class="compat-item"><img alt="Codex logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/codex-color.png"/></div>
+<div class="compat-item"><img alt="Antigravity logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/antigravity-color.png"/></div>
+<div class="compat-item"><img alt="Gemini CLI logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/geminicli-color.png"/></div>
+<div class="compat-item"><img alt="n8n logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/n8n-color.png"/></div>
+</div>
+<div class="compat-group" aria-hidden="true">
+<div class="compat-item"><img alt="Claude logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/claude-color.png"/></div>
+<div class="compat-item"><img alt="Claude Code logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/claudecode-color.png"/></div>
+<div class="compat-item"><img alt="OpenClaw logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/openclaw-color.png"/></div>
+<div class="compat-item"><img alt="Codex logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/codex-color.png"/></div>
+<div class="compat-item"><img alt="Antigravity logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/antigravity-color.png"/></div>
+<div class="compat-item"><img alt="Gemini CLI logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/geminicli-color.png"/></div>
+<div class="compat-item"><img alt="n8n logo" src="https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/n8n-color.png"/></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="max-w-container-max mx-auto px-gutter mb-xl">
+<div class="metrics-shell p-lg md:p-xl">
+<div class="text-center mb-md md:mb-lg">
+<p class="font-label-caps text-on-surface-variant mb-xs">Trusted usage outcomes</p>
+<h2 class="font-display text-h1 text-on-surface max-w-[24ch] mx-auto">Performance that compounds at scale</h2>
+</div>
+<div class="metrics-grid">
+<div class="metric-item">
+<p class="metric-value">1.25x</p>
+<p class="metric-label">Faster responses</p>
+</div>
+<div class="metric-item">
+<p class="metric-value">90%</p>
+<p class="metric-label">Lower inference cost</p>
+</div>
+<div class="metric-item">
+<p class="metric-value">60%</p>
+<p class="metric-label">API price reduction</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section (AskDialog-inspired Stack) -->
+<section class="builder-section max-w-container-max mx-auto px-gutter mb-xl" id="builders-section">
+<div class="mb-lg">
+<h2 class="font-display text-h1 mb-sm">Built for the Builders</h2>
+<p class="font-body-lg text-on-surface-variant">Tailored infrastructure for every stage of your AI journey.</p>
+</div>
+<div class="builder-stack" id="builder-stack">
+<article class="builder-card p-lg md:p-xl" data-builder-card>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
+<div class="md:pl-md">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-primary-fixed-variant">terminal</span>
+</div>
+<h3 class="font-display text-h2 text-on-surface mb-sm">AI Coders</h3>
+<p class="font-body-md text-on-surface-variant mb-md">Use Claude Code, Cursor, or CLI agents to code, debug, and ship every day without limits interrupting your flow.</p>
+<a class="builder-cta font-body-md" href="#">Learn more <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+</div>
+<div class="builder-media">
+<img alt="AI Coders workflow preview" src="./ai-coder-img.png"/>
+</div>
+</div>
+</article>
+
+<article class="builder-card p-lg md:p-xl" data-builder-card>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
+<div class="md:order-2 md:pl-md">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-primary-fixed-variant">rocket_launch</span>
+</div>
+<h3 class="font-display text-h2 text-on-surface mb-sm">Indie Hackers</h3>
+<p class="font-body-md text-on-surface-variant mb-md">Build SaaS products, tools, and side projects with high-intensity AI workflows without burning through inference costs.</p>
+<a class="builder-cta font-body-md" href="#">Learn more <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+</div>
+<div class="builder-media md:order-1">
+<img alt="Indie Hackers product launch preview" src="./indie-hack-img.png"/>
+</div>
+</div>
+</article>
+
+<article class="builder-card p-lg md:p-xl" data-builder-card>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
+<div class="md:pl-md">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-primary-fixed-variant">automation</span>
+</div>
+<h3 class="font-display text-h2 text-on-surface mb-sm">AI Automation</h3>
+<p class="font-body-md text-on-surface-variant mb-md">Power automation, scraping pipelines, and autonomous agents with APIs designed for nonstop operation.</p>
+<a class="builder-cta font-body-md" href="#">Learn more <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+</div>
+<div class="builder-media">
+<img alt="AI Automation pipeline preview" src="./ai-autoamtion-img.png"/>
+</div>
+</div>
+</article>
+
+<article class="builder-card p-lg md:p-xl" data-builder-card>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
+<div class="md:order-2 md:pl-md">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-primary-fixed-variant">corporate_fare</span>
+</div>
+<h3 class="font-display text-h2 text-on-surface mb-sm">AI-First Startups</h3>
+<p class="font-body-md text-on-surface-variant mb-md">Build AI SaaS, copilots, and internal tools with a stable API layer designed for scalability and better margins.</p>
+<a class="builder-cta font-body-md" href="#">Learn more <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+</div>
+<div class="builder-media md:order-1">
+<img alt="AI-first startup dashboard preview" src="./ai-first-img.png"/>
+</div>
+</div>
+</article>
+
+</div>
+
+<article class="builder-card-static" aria-label="Builder closing card">
+<div class="builder-static-inner">
+<h3 class="font-display text-h1 text-on-surface mb-md">and anyone ready to build with AI.</h3>
+<p class="font-body-md text-on-surface-variant mb-lg">Whether you're launching an AI startup, experimenting with vibe coding, or just exploring an idea — we help you understand the landscape, choose the right tools, and turn concepts into real AI products.</p>
+<a class="builder-cta font-body-md" href="#">Building with us</a>
+</div>
+</article>
+</section>
+<!-- Technical Section -->
+<section id="reliability-section" class="reliability-expand py-xl">
+<div class="reliability-inner">
+<div class="max-w-container-max mx-auto px-gutter flex flex-col md:flex-row items-center gap-xl">
+<div class="w-full md:w-1/2">
+<h2 class="font-display text-h1 text-white mb-md">Engineered for <span class="text-primary-container">Reliability</span></h2>
+<div class="space-y-md">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary-container mt-1">check_circle</span>
+<div>
+<h4 class="font-h3 text-white">99.99% Uptime SLA</h4>
+<p class="font-body-md text-surface-container-low opacity-80">Redundant multi-region orchestration ensures your application never goes dark.</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary-container mt-1">shield</span>
+<div>
+<h4 class="font-h3 text-white">End-to-End Encryption</h4>
+<p class="font-body-md text-surface-container-low opacity-80">Your prompt data is encrypted at rest and in transit. We never train on your inputs.</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary-container mt-1">speed</span>
+<div>
+<h4 class="font-h3 text-white">Global Edge Caching</h4>
+<p class="font-body-md text-surface-container-low opacity-80">Repeat requests are served from the edge, slashing costs and latency instantly.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2">
+<div class="bg-black/40 p-gutter rounded-[32px] border border-white/10">
+<div class="flex items-center gap-xs mb-md">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<div class="w-3 h-3 rounded-full bg-on-tertiary-container"></div>
+<span class="text-white/40 font-code text-body-sm ml-md">request.js</span>
+</div>
+<pre class="font-code text-body-md text-white/90 overflow-x-auto"><span class="text-primary-container">const</span> client = <span class="text-primary-container">new</span> OneHammer({
+  apiKey: process.env.HAMMER_KEY,
+  priority: <span class="text-primary-fixed-dim">'ultra-low-latency'</span>
+});
+
+<span class="text-primary-container">const</span> response = <span class="text-primary-container">await</span> client.chat({
+  model: <span class="text-primary-fixed-dim">'claude-3-5-sonnet'</span>,
+  messages: [{ role: <span class="text-primary-fixed-dim">'user'</span>, content: <span class="text-primary-fixed-dim">'Ship code.'</span> }]
+});</pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Commit Section (Dialog-inspired Quick Setup layout) -->
+<section class="our-commit-band py-xl mb-xl">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="our-commit-section p-xl">
+<div class="our-commit-top">
+<div class="our-commit-copy">
+<h2 class="font-display text-h1 mb-sm">Our Commit</h2>
+<p class="font-body-lg mb-md">Built by engineers, for engineers. The infrastructure you can trust.</p>
+<div class="commit-tabs" id="commit-tabs">
+<div class="commit-tab is-open" data-commit-tab>
+<button class="commit-tab-button" type="button" data-commit-tab-trigger aria-expanded="true">Instant Access</button>
+<div class="commit-tab-content" data-commit-tab-content>
+<p>Get production-ready in minutes with automated onboarding and instant API activation — no manual setup, no waiting around.</p>
+</div>
+</div>
+<div class="commit-tab" data-commit-tab>
+<button class="commit-tab-button" type="button" data-commit-tab-trigger aria-expanded="false">Fast Human Support</button>
+<div class="commit-tab-content" data-commit-tab-content>
+<p>Questions, issues or scaling challenges — our team responds within 60 minutes to keep your workflows moving without interruption.</p>
+</div>
+</div>
+<div class="commit-tab" data-commit-tab>
+<button class="commit-tab-button" type="button" data-commit-tab-trigger aria-expanded="false">Builder Community</button>
+<div class="commit-tab-content" data-commit-tab-content>
+<p>Join a network of AI builders, founders and developers sharing insights, experiments and real-world learnings to help each other build faster.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="commit-visual">
+<div class="commit-visual-card">
+<p class="font-body-sm text-on-surface-variant mb-sm">Onboarding Setup</p>
+<h3 class="font-display text-h3 text-on-surface mb-sm">Activate your AI workflow stack in one flow</h3>
+<p class="font-body-md text-on-surface-variant">Configure tools, credentials and routing in minutes with built-in templates.</p>
+<div class="row">
+<div class="item">Claude Code</div>
+<div class="item">Cursor</div>
+<div class="item">Gemini CLI</div>
+<div class="item">OpenAI-compatible</div>
+<div class="item">Rate controls</div>
+<div class="item">Secure keys</div>
+</div>
+</div>
+</div>
+</div>
+<div class="commit-features">
+<div class="commit-feature">
+<div class="commit-feature-title">
+<span class="material-symbols-outlined commit-feature-icon">visibility</span>
+<h5>Transparent by Default</h5>
+</div>
+<p>Clear pricing and predictable usage without hidden throttling.</p>
+</div>
+<div class="commit-feature">
+<div class="commit-feature-title">
+<span class="material-symbols-outlined commit-feature-icon">handyman</span>
+<h5>Works With Your AI Tools</h5>
+</div>
+<p>Compatible with Claude Code, Cursor, OpenCode, Gemini CLI and OpenAI-compatible workflows.</p>
+</div>
+<div class="commit-feature">
+<div class="commit-feature-title">
+<span class="material-symbols-outlined commit-feature-icon">monitoring</span>
+<h5>Consistent Model Performance</h5>
+</div>
+<p>Stable responses optimized for long-running coding sessions and production workflows.</p>
+</div>
+<div class="commit-feature">
+<div class="commit-feature-title">
+<span class="material-symbols-outlined commit-feature-icon">lock</span>
+<h5>Privacy &amp; Security First</h5>
+</div>
+<p>Your requests stay yours, secured by privacy-conscious infrastructure and handling.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="max-w-container-max mx-auto px-gutter mb-xl">
+<div class="bg-primary-container p-xl rounded-[40px] text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[200px]" style='font-variation-settings: "FILL" 1;'>construction</span>
+</div>
+<h2 class="font-display text-display text-on-primary-container mb-md relative z-10">Keep shipping. <br/>We’ll handle the AI infrastructure.</h2>
+<div class="max-w-2xl mx-auto bg-surface-container-lowest p-md rounded-3xl flex flex-col md:flex-row items-center gap-md relative z-10">
+<div class="flex-grow text-left">
+<p class="font-body-lg font-bold text-on-surface">Start your 3-day free trial</p>
+<p class="font-body-sm text-on-surface-variant">No payment method required. It's FREE 100%</p>
+</div>
+<button class="w-full md:w-auto bg-on-background text-primary-container font-body-md font-bold px-lg py-md rounded-xl hover:opacity-90 active:scale-95 transition-all">
+                    Get free trial
+                </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="border-t border-outline-variant/30"></div>
+<div class="py-xl flex flex-col gap-xl lg:flex-row lg:items-start lg:justify-between">
+<div class="lg:pt-[2px]">
+<h2 class="font-display text-h2 font-bold text-on-surface mb-md">OneHammer</h2>
+<p class="font-body-sm text-on-secondary-fixed-variant max-w-[260px]">AI infrastructure layer for coding workflows.</p>
+</div>
+<div class="grid grid-cols-2 gap-x-xl gap-y-lg md:grid-cols-3 lg:w-auto lg:gap-x-[72px]">
+<div class="flex flex-col gap-sm">
+<h4 class="font-body-md font-semibold text-on-surface">Product</h4>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">API LLM</a>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">AI Agentic</a>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Documents</a>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Pricing</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-body-md font-semibold text-on-surface">Company</h4>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">About Us</a>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="terms-of-service.html">Term of service</a>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="privacy-policy.html">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-sm col-span-2 md:col-span-1">
+<h4 class="font-body-md font-semibold text-on-surface">Connect</h4>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Facebook</a>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">X</a>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Zalo</a>
+<a class="font-body-sm text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Suppoort</a>
+</div>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter py-md border-t border-outline-variant/10 text-center">
+<p class="font-body-sm text-on-secondary-fixed-variant opacity-70">© 2026 OneHammer AI Infrastructure. All rights reserved.</p>
+</div>
+</footer>
+<script>
+  (function () {
+    const header = document.getElementById('site-header');
+    const heroContent = document.getElementById('hero-content');
+    const reliabilitySection = document.getElementById('reliability-section');
+    const commitTabs = Array.from(document.querySelectorAll('[data-commit-tab]'));
+    const cards = Array.from(document.querySelectorAll('[data-builder-card]'));
+
+    const updateHeaderState = () => {
+      if (!header) return;
+      const ENTER_AT = 42;
+      const EXIT_AT = 22;
+      const y = window.scrollY;
+      const isScrolled = header.classList.contains('is-scrolled');
+
+      if (!isScrolled && y > ENTER_AT) {
+        header.classList.add('is-scrolled');
+      } else if (isScrolled && y < EXIT_AT) {
+        header.classList.remove('is-scrolled');
+      }
+    };
+
+    const updateHeroFade = () => {
+      if (!heroContent || !header) return;
+
+      const y = window.scrollY;
+      const isCompactMenu = header.classList.contains('is-scrolled');
+      const FADE_START = 72;
+      const FADE_END = 250;
+
+      if (!isCompactMenu || y <= FADE_START) {
+        heroContent.style.opacity = '1';
+        heroContent.style.transform = 'translateY(0px)';
+        return;
+      }
+
+      const progress = Math.min(1, Math.max(0, (y - FADE_START) / (FADE_END - FADE_START)));
+      heroContent.style.opacity = String(1 - progress);
+      heroContent.style.transform = `translateY(${-20 * progress}px)`;
+    };
+
+    const activateBuilderCard = (index) => {
+      cards.forEach((card, i) => {
+        card.classList.toggle('is-active', i === index);
+        card.style.zIndex = String(100 + i);
+
+        if (i < index) {
+          card.style.setProperty('--fill', '0.9');
+          card.style.setProperty('--card-scale', '0.95');
+          card.style.setProperty('--card-shift', '-4px');
+        } else if (i === index) {
+          card.style.setProperty('--fill', '0.32');
+          card.style.setProperty('--card-scale', '1');
+          card.style.setProperty('--card-shift', '0px');
+        } else {
+          card.style.setProperty('--fill', '0');
+          card.style.setProperty('--card-scale', '1.04');
+          card.style.setProperty('--card-shift', '8px');
+        }
+      });
+    };
+
+    if (cards.length) {
+      let activeIndex = 0;
+      activateBuilderCard(activeIndex);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const idx = cards.indexOf(entry.target);
+            if (idx >= 0 && idx !== activeIndex) {
+              activeIndex = idx;
+              activateBuilderCard(activeIndex);
+            }
+          });
+        },
+        {
+          threshold: 0.5,
+          rootMargin: '-10% 0px -35% 0px'
+        }
+      );
+
+      cards.forEach((card) => observer.observe(card));
+    }
+
+    if (commitTabs.length) {
+      const setCommitTab = (targetTab) => {
+        commitTabs.forEach((tab) => {
+          const isOpen = tab === targetTab;
+          const trigger = tab.querySelector('[data-commit-tab-trigger]');
+          tab.classList.toggle('is-open', isOpen);
+          if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      };
+
+      commitTabs.forEach((tab) => {
+        const trigger = tab.querySelector('[data-commit-tab-trigger]');
+        if (!trigger) return;
+        trigger.addEventListener('click', () => setCommitTab(tab));
+      });
+
+      const defaultOpen = commitTabs.find((tab) => tab.classList.contains('is-open')) || commitTabs[0];
+      if (defaultOpen) setCommitTab(defaultOpen);
+    }
+
+    if (reliabilitySection) {
+      const builderStaticCard = document.querySelector('.builder-card-static');
+
+      const updateReliabilityState = () => {
+        if (!builderStaticCard) {
+          reliabilitySection.classList.add('is-expanded');
+          return;
+        }
+
+        const rect = builderStaticCard.getBoundingClientRect();
+        const staticCardMiddleY = window.scrollY + rect.top + rect.height * 0.5;
+        const viewportMiddleY = window.scrollY + window.innerHeight * 0.5;
+
+        reliabilitySection.classList.toggle('is-expanded', viewportMiddleY >= staticCardMiddleY);
+      };
+
+      updateReliabilityState();
+      window.addEventListener('scroll', updateReliabilityState, { passive: true });
+      window.addEventListener('resize', updateReliabilityState);
+    }
+
+    updateHeaderState();
+    updateHeroFade();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+    window.addEventListener('scroll', updateHeroFade, { passive: true });
+  })();
+</script>
+</body></html>
